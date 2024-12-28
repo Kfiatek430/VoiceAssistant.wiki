@@ -32,3 +32,15 @@ If the speech is unintelligible or there is an API error, the bot handles except
 **Raises:**
 - `sr.UnknownValueError`: If the speech is unintelligible.
 - `sr.RequestError`: If there is an unhandled error with the speech recognition API.
+
+## Usage Example
+
+```python
+from CommandHandler import CommandHandler
+import speech_recognition as sr
+
+if __name__ == "__main__":
+    voice_recognizer = sr.Recognizer()
+    command_handler = CommandHandler()
+    bot = Bot(command_handler, voice_recognizer)
+```
