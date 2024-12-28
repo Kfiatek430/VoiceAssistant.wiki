@@ -30,7 +30,7 @@ Initializes the Bot instance with the provided command handler and voice recogni
 - `voice_recognizer (sr.Recognizer)`: The recognizer for interpreting voice commands.
 
 **Usage Example:**
-!python
+```python
 from CommandHandler import CommandHandler
 import speech_recognition as sr
 
@@ -38,7 +38,7 @@ if __name__ == "__main__":
     voice_recognizer = sr.Recognizer()
     command_handler = CommandHandler()
     bot = Bot(command_handler, voice_recognizer)
-!
+```
 
 ##### `listen_and_execute(self)`
 Listens for a voice command and executes the corresponding action. This method uses the `speech_recognition` library to capture audio from the microphone, recognize the spoken command, and pass it to the command handler for execution.
@@ -49,7 +49,7 @@ If the speech is unintelligible or there is an API error, the bot handles except
 - `sr.UnknownValueError`: If the speech is unintelligible.
 - `sr.RequestError`: If there is an unhandled error with the speech recognition API.
 
-!python
+```python
 with sr.Microphone() as source:
     print("Słucham...")
     audio = self.voice_recognizer.listen(source)
@@ -62,4 +62,4 @@ except sr.UnknownValueError:
     print("Nie zrozumiałem, powtórz proszę.")
 except sr.RequestError as e:
     print(f"Błąd API rozpoznawania mowy: {e}")
-!
+```
