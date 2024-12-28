@@ -1,207 +1,117 @@
-# CommandHandler module
+# CommandHandler Module
 
-CommandHandler module.
+This page documents the **CommandHandler** module, which is responsible for handling commands and executing the corresponding actions. The module defines the `CommandHandler` class that processes commands and runs related functions.
 
-This module provides the CommandHandler class for handling commands and executing corresponding actions.
+---
 
-Classes:
-: CommandHandler: A class to handle and execute commands.
+## Overview
 
-### *class* CommandHandler.CommandHandler
+The **CommandHandler** class is used for interpreting commands and executing the corresponding actions. It contains a set of predefined commands and supports adding more commands or modifying existing ones. The commands can be activated by voice and will trigger associated functions.
 
-Bases: `object`
+---
 
-Handles and executes commands.
+## Classes
 
-This class is responsible for interpreting commands and executing the corresponding actions.
+### `CommandHandler`
 
-#### isSilentMode
+A class that handles and executes commands.
 
-Indicates whether silent mode is enabled.
+#### Attributes:
+- `isSilentMode (bool)`: Indicates whether silent mode is enabled or not.
+- `commands (dict)`: A dictionary mapping command strings to `Command` objects.
 
-* **Type:**
-  bool
+#### Methods:
 
-#### commands
+##### `__init__(self)`
+Initializes an instance of the `CommandHandler` class, setting up the commands dictionary and the `isSilentMode` flag.
 
-A dictionary mapping command strings to Command objects.
+##### `handle_command(self, text)`
+Handles the given command. It parses the input text, identifies the corresponding command and its parameters, then executes the command.
 
-* **Type:**
-  dict
+**Args:**
+- `text (str)`: The input text containing the command and its parameters.
 
-#### handle_command(text)
+##### `parse_text(self, text)`
+Parses the given text input to identify a command and its associated parameters.
 
-Handles the given command.
+**Args:**
+- `text (str)`: The input text to be parsed.
 
-#### parse_text(text)
+**Returns:**
+- `tuple`: A tuple containing the identified command (str) and a list of parameters (list).
 
-Parses the given text to identify the command and its parameters.
-
-#### execute_command(command, \*parameters)
-
+##### `execute_command(self, command, *parameters)`
 Executes the given command with the provided parameters.
 
-#### open_browser()
+**Args:**
+- `command (str)`: The command to be executed.
+- `*parameters`: The parameters to be passed to the command.
 
+**Raises:**
+- `TypeError`: If the number of parameters is incorrect.
+
+##### `open_browser(self)`
 Opens the default web browser to the Google homepage.
 
-#### search(query)
-
+##### `search(self, query)`
 Searches for the given query using Google.
 
-#### search_wiki(query)
+**Args:**
+- `query (str)`: The search query.
 
+##### `search_wiki(self, query)`
 Searches Wikipedia for the given query.
 
-#### check_weather(city)
+**Args:**
+- `query (str)`: The search query.
 
-Checks the weather for a given city.
+##### `check_weather(self, city)`
+Checks the weather for a given city using the `WeatherFetcher` class.
 
-#### display_commands()
+**Args:**
+- `city (str)`: The name of the city to check the weather for.
 
+##### `display_commands(self)`
 Displays the available commands.
 
-#### open_wmplayer()
-
+##### `open_wmplayer(self)`
 Opens Windows Media Player.
 
-#### open_clock()
-
+##### `open_clock(self)`
 Opens the Windows Clock application.
 
-#### enable_silent_mode()
+##### `enable_silent_mode(self)`
+Enables silent mode by muting the system volume.
 
-Enables silent mode.
+##### `disable_silent_mode(self)`
+Disables silent mode by unmuting the system volume.
 
-#### disable_silent_mode()
+##### `set_silent_mode(self, state)`
+Sets the silent mode state (mute or unmute) using the `pycaw` library to control the system volume.
 
-Disables silent mode.
+**Args:**
+- `state (int)`: The state to set the silent mode to. `1` to enable silent mode (mute), `0` to disable silent mode (unmute).
 
-#### set_silent_mode(state)
+**Raises:**
+- `Exception`: If there is an error accessing the audio endpoint volume.
 
-Sets the silent mode state.
-
-#### exit_program()
-
+##### `exit_program(self)`
 Exits the program.
 
-#### *static* check_weather(city)
+---
 
-Checks the weather for a given city.
+## Usage Example
 
-This method fetches the weather data for the specified city using the WeatherFetcher class.
-If no weather data is found, it informs the user.
+```python
+from CommandHandler import CommandHandler
 
-* **Parameters:**
-  **city** (*str*) – The name of the city to check the weather for.
+if __name__ == "__main__":
+    command_handler = CommandHandler()
+    command_handler.handle_command("wyszukaj Python")
+```
 
-#### disable_silent_mode()
+## Notes
 
-Disables silent mode.
-
-This method unmutes the system volume if silent mode is currently enabled.
-If silent mode is already disabled, it informs the user.
-
-#### display_commands()
-
-Displays the available commands.
-
-#### enable_silent_mode()
-
-Enables silent mode.
-
-This method mutes the system volume if silent mode is not currently enabled.
-If silent mode is already enabled, it informs the user.
-
-#### execute_command(command, \*parameters)
-
-Executes the given command with the provided parameters.
-
-This method looks up the command in the commands dictionary and executes it with the given parameters.
-If the command is not found or the number of parameters is incorrect, it provides appropriate feedback.
-
-* **Parameters:**
-  * **command** (*str*) – The command to be executed.
-  * **\*parameters** – The parameters to be passed to the command.
-* **Raises:**
-  **TypeError** – If the number of parameters is incorrect.
-
-#### *static* exit_program()
-
-Exits the program.
-
-#### handle_command(text)
-
-Handles the given command.
-
-This method parses the input text to identify the command and its parameters,
-then executes the corresponding command.
-
-* **Parameters:**
-  **text** (*str*) – The input text containing the command and its parameters.
-
-#### *static* open_browser()
-
-Opens the default web browser to the Google homepage.
-
-This method uses the webbrowser module to open the default web browser
-and navigate to “[https://www.google.com](https://www.google.com)”.
-
-#### *static* open_clock()
-
-Opens the Windows Clock application.
-
-This method uses the os.system function to open the Windows Clock application
-
-#### *static* open_wmplayer()
-
-Opens Windows Media Player.
-
-This method uses the os.system function to start Windows Media Player.
-
-#### parse_text(text)
-
-Parses a given text input to identify a command and its associated parameters.
-
-This method processes the input text to extract the first valid command and its parameters.
-The function stops at the first command that matches the beginning of the input text.
-
-* **Parameters:**
-  **text** (*str*) – The input text to be parsed.
-* **Returns:**
-  A tuple containing the identified command (str) and a list of parameters (list).
-* **Return type:**
-  tuple
-
-#### *static* search(query)
-
-Searches for the given query using Google.
-
-This method constructs a URL to search for the query on Google and opens it in the default web browser.
-
-* **Parameters:**
-  **query** (*str*) – The search query.
-
-#### *static* search_wiki(query)
-
-Searches Wikipedia for the given query.
-
-This method constructs a URL to search for the query on Wikipedia. If the query contains Polish characters,
-it performs a Google search for the query followed by “wikipedia”. Otherwise, it directly constructs a Wikipedia
-URL for the query.
-
-* **Parameters:**
-  **query** (*str*) – The search query.
-
-#### set_silent_mode(state)
-
-Sets the silent mode state.
-
-This method mutes or unmutes the system volume based on the provided state.
-It uses the pycaw library to control the system audio endpoint volume.
-
-* **Parameters:**
-  * **state** (*int*) – The state to set the silent mode to.
-  * **mode** (*1 to enable silent*)
-* **Raises:**
-  **Exception** – If there is an error accessing the audio endpoint volume.
+- The CommandHandler class is designed to handle various types of commands, from opening applications to performing searches.
+- The commands are mapped in the commands dictionary, with each command associated with a Command object that specifies the function and expected parameters.
+- Voice feedback is provided using the VoiceGenerator class.
