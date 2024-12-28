@@ -48,18 +48,3 @@ If the speech is unintelligible or there is an API error, the bot handles except
 **Raises:**
 - `sr.UnknownValueError`: If the speech is unintelligible.
 - `sr.RequestError`: If there is an unhandled error with the speech recognition API.
-
-```python
-with sr.Microphone() as source:
-    print("Słucham...")
-    audio = self.voice_recognizer.listen(source)
-
-try:
-    text = self.voice_recognizer.recognize_google(audio, language="pl-PL").lower()
-    print(f"Rozpoznano: {text}")
-    self.command_handler.handle_command(text)
-except sr.UnknownValueError:
-    print("Nie zrozumiałem, powtórz proszę.")
-except sr.RequestError as e:
-    print(f"Błąd API rozpoznawania mowy: {e}")
-```
