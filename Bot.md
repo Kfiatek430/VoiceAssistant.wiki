@@ -25,16 +25,6 @@ Initializes the Bot instance with the provided command handler and voice recogni
 - `command_handler (CommandHandler)`: The handler for executing commands.
 - `voice_recognizer (sr.Recognizer)`: The recognizer for interpreting voice commands.
 
-**Usage Example:**
-```python
-from CommandHandler import CommandHandler
-import speech_recognition as sr
-
-if __name__ == "__main__":
-    voice_recognizer = sr.Recognizer()
-    command_handler = CommandHandler()
-    bot = Bot(command_handler, voice_recognizer)
-```
 
 ##### `listen_and_execute(self)`
 Listens for a voice command and executes the corresponding action. This method uses the `speech_recognition` library to capture audio from the microphone, recognize the spoken command, and pass it to the command handler for execution.
