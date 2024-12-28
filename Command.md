@@ -1,28 +1,38 @@
-# Command module
+# Command Module
 
-Command module.
+This page documents the **Command** module, which defines a class representing a command with a specific function and a parameter count.
 
-This module defines the Command class, which represents a command with a specific function and a parameter count.
+---
 
-Classes:
-: Command: Represents a command with a specific function and a parameter count.
+## Overview
 
-### *class* Command.Command(command, param_count)
+The **Command** class is used to define a command with a function and the expected number of parameters. This class allows for flexible command handling by associating functions with a specific signature (number of parameters).
 
-Bases: `object`
+---
 
-Represents a command with a specific function and a parameter count.
+## Classes
 
-#### command
+### `Command`
 
-The function to be executed by the command.
+A class representing a command with a specific function and a parameter count.
 
-* **Type:**
-  callable
+#### Attributes:
+- `command`: A callable function that will be executed by the command.
+- `param_count`: An integer representing the number of parameters the command expects.
 
-#### param_count
+#### Methods:
 
-The number of parameters the command expects.
+##### `__init__(self, command, param_count)`
+Initializes a `Command` instance with a specific function and expected parameter count.
 
-* **Type:**
-  int
+**Args:**
+- `command (callable)`: The function to be executed by the command.
+- `param_count (int)`: The number of parameters the command expects.
+
+**Usage Example:**
+```python
+def greet(name):
+    print(f"Hello, {name}!")
+
+greeting_command = Command(greet, 1)
+```
