@@ -2,8 +2,6 @@
 
 Welcome to the **VoiceAssistant** project! This documentation provides an overview of the project's functionality, structure, and modules. The VoiceAssistant is a Python-based voice-controlled assistant capable of executing commands, fetching weather data, performing web searches, and more.
 
----
-
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Features](#features)
@@ -15,8 +13,6 @@ Welcome to the **VoiceAssistant** project! This documentation provides an overvi
     - [WeatherFetcher](#weatherfetcher)
 4. [Usage](#usage)
 5. [How to Contribute](#how-to-contribute)
-
----
 
 ## Introduction
 
@@ -30,8 +26,6 @@ The assistant is designed to:
 - Parse the commands and execute the appropriate actions.
 - Provide auditory and visual feedback.
 
----
-
 ## Features
 
 - **Voice Command Recognition**: Listens and interprets commands in Polish (`pl-PL`).
@@ -44,8 +38,6 @@ The assistant is designed to:
 - **Customizable Commands**: Easily extendable with new commands.
 - **Weather Data**: Retrieves live weather information via the IMGW API.
 - **Polish Language Support**: Fully supports Polish text and voice.
-
----
 
 ## Modules
 
@@ -67,8 +59,6 @@ handler = CommandHandler()
 handler.handle_command("sprawdź pogodę Kraków")
 ```
 
----
-
 ### Bot
 Represents the main application that continuously listens for commands and processes them.
 
@@ -86,8 +76,6 @@ command_handler = CommandHandler()
 bot = Bot(command_handler, voice_recognizer)
 ```
 
----
-
 ### Command
 Defines a command and its associated function with the required parameter count.
 
@@ -99,8 +87,6 @@ Defines a command and its associated function with the required parameter count.
 ```python
 my_command = Command(lambda: print("Hello!"), param_count=0)
 ```
-
----
 
 ### VoiceGenerator
 Handles text-to-speech functionality using the `edge_tts` library.
@@ -115,8 +101,6 @@ Handles text-to-speech functionality using the `edge_tts` library.
 VoiceGenerator.speak_text("Dzień dobry!")
 ```
 
----
-
 ### WeatherFetcher
 Fetches live weather data from the IMGW public API.
 
@@ -128,8 +112,6 @@ Fetches live weather data from the IMGW public API.
 weather = WeatherFetcher.get_weather("Warszawa")
 print(weather)
 ```
-
----
 
 ## Usage
 
@@ -156,8 +138,6 @@ To run the VoiceAssistant:
 4. **Customize Commands**:
    Add or modify commands in the `CommandHandler` class.
 
----
-
 ## How to Contribute
 
 We welcome contributions to improve the VoiceAssistant! Here's how you can help:
@@ -170,8 +150,6 @@ We welcome contributions to improve the VoiceAssistant! Here's how you can help:
 
 3. **Submit a Pull Request**:
    Ensure your changes are well-documented and thoroughly tested.
-
----
 
 ## License
 
