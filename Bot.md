@@ -2,13 +2,9 @@
 
 This page documents the **Bot** module, which implements a voice-controlled assistant that listens for voice commands, interprets them, and executes the corresponding actions.
 
----
-
 ## Overview
 
 The **Bot** class is the core of the voice assistant. It continuously listens for voice commands via the microphone, processes the input, and invokes actions using a command handler. The bot leverages the `speech_recognition` library for voice processing.
-
----
 
 ## Classes
 
