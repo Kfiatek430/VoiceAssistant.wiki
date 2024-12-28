@@ -23,7 +23,7 @@ Initializes a `Command` instance with a specific function and expected parameter
 - `command (callable)`: The function to be executed by the command.
 - `param_count (int)`: The number of parameters the command expects.
 
-**Usage Example:**
+## Usage Example:
 ```python
 def greet(name):
     print(f"Hello, {name}!")
