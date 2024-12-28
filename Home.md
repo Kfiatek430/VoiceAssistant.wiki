@@ -62,10 +62,10 @@ Handles the interpretation and execution of commands. Maps voice commands to spe
 - **`enable_silent_mode()` / `disable_silent_mode()`**: Mutes/unmutes system volume.
 
 #### Example:
-!python
+```python
 handler = CommandHandler()
 handler.handle_command("sprawdź pogodę Kraków")
-!
+```
 
 ---
 
@@ -77,14 +77,14 @@ Represents the main application that continuously listens for commands and proce
 - Uses the `CommandHandler` to execute actions.
 
 #### Example:
-!python
+```python
 from CommandHandler import CommandHandler
 import speech_recognition as sr
 
 voice_recognizer = sr.Recognizer()
 command_handler = CommandHandler()
 bot = Bot(command_handler, voice_recognizer)
-!
+```
 
 ---
 
@@ -96,9 +96,9 @@ Defines a command and its associated function with the required parameter count.
 - `param_count`: Number of parameters expected by the command.
 
 #### Example:
-!python
+```python
 my_command = Command(lambda: print("Hello!"), param_count=0)
-!
+```
 
 ---
 
@@ -111,9 +111,9 @@ Handles text-to-speech functionality using the `edge_tts` library.
 - **`convert_number_to_text(number)`**: Converts numbers to text for better voice output.
 
 #### Example:
-!python
+```python
 VoiceGenerator.speak_text("Dzień dobry!")
-!
+```
 
 ---
 
@@ -124,10 +124,10 @@ Fetches live weather data from the IMGW public API.
 - **`get_weather(city)`**: Retrieves weather information for a specified city.
 
 #### Example:
-!python
+```python
 weather = WeatherFetcher.get_weather("Warszawa")
 print(weather)
-!
+```
 
 ---
 
@@ -137,15 +137,15 @@ To run the VoiceAssistant:
 
 1. **Install Dependencies**:
    Make sure to install all required Python libraries:
-   !bash
+   ```bash
    pip install -r requirements.txt
-   !
+   ```
 
 2. **Run the Application**:
    Execute the main script:
-   !bash
+   ```bash
    python main.py
-   !
+   ```
 
 3. **Interact with the Assistant**:
    - Use commands like:
