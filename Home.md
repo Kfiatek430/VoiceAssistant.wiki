@@ -176,7 +176,3 @@ We welcome contributions to improve the VoiceAssistant! Here's how you can help:
 ## License
 
 This project is licensed under the MIT License. See the LICENSE file for details.
-
----
-
-Thank you for using VoiceAssistant!
