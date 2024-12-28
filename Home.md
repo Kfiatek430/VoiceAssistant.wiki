@@ -6,9 +6,9 @@ Welcome to the **VoiceAssistant** project! This documentation provides an overvi
 1. [Introduction](#introduction)
 2. [Features](#features)
 3. [Modules](#modules)
-    - [CommandHandler](#commandhandler)
     - [Bot](#bot)
     - [Command](#command)
+    - [CommandHandler](#commandhandler)
     - [VoiceGenerator](#voicegenerator)
     - [WeatherFetcher](#weatherfetcher)
 4. [Usage](#usage)
@@ -41,24 +41,6 @@ The assistant is designed to:
 
 ## Modules
 
-### CommandHandler
-Handles the interpretation and execution of commands. Maps voice commands to specific functions.
-
-#### Key Methods:
-- **`handle_command(text)`**: Parses and executes a given command.
-- **`parse_text(text)`**: Identifies the command and its parameters from the text.
-- **`execute_command(command, *parameters)`**: Executes the matched command.
-- **`open_browser()`**: Opens the default web browser.
-- **`search(query)`**: Searches Google for the given query.
-- **`check_weather(city)`**: Fetches weather data for the given city.
-- **`enable_silent_mode()` / `disable_silent_mode()`**: Mutes/unmutes system volume.
-
-#### Example:
-```python
-handler = CommandHandler()
-handler.handle_command("sprawdź pogodę Kraków")
-```
-
 ### Bot
 Represents the main application that continuously listens for commands and processes them.
 
@@ -86,6 +68,24 @@ Defines a command and its associated function with the required parameter count.
 #### Example:
 ```python
 my_command = Command(lambda: print("Hello!"), param_count=0)
+```
+
+### CommandHandler
+Handles the interpretation and execution of commands. Maps voice commands to specific functions.
+
+#### Key Methods:
+- **`handle_command(text)`**: Parses and executes a given command.
+- **`parse_text(text)`**: Identifies the command and its parameters from the text.
+- **`execute_command(command, *parameters)`**: Executes the matched command.
+- **`open_browser()`**: Opens the default web browser.
+- **`search(query)`**: Searches Google for the given query.
+- **`check_weather(city)`**: Fetches weather data for the given city.
+- **`enable_silent_mode()` / `disable_silent_mode()`**: Mutes/unmutes system volume.
+
+#### Example:
+```python
+handler = CommandHandler()
+handler.handle_command("sprawdź pogodę Kraków")
 ```
 
 ### VoiceGenerator
