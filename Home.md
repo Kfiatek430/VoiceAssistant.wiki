@@ -32,29 +32,36 @@ The assistant is designed to:
 - **Customizable Commands**: Easily extendable with new commands.
 - **Weather Data**: Retrieves live weather information via the IMGW API.
 
-## Usage
+## Installation and Usage
 
 To run the VoiceAssistant:
 
-1. **Install Dependencies**:
-   Make sure to install all required Python libraries:
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Kfiatek430/VoiceAssistant.git
+   ```
+
+2. Navigate to the project directory:
+   ```bash
+   cd VoiceAssistant
+   ```
+
+3. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Run the Application**:
-   Execute the main script:
+4. Run the application:
    ```bash
    python main.py
    ```
 
-3. **Interact with the Assistant**:
-   - Use commands like:
-     - `"sprawdź pogodę Kraków"`
-     - `"wyszukaj Python tutorial"`
-     - `"włącz tryb cichy"`
+5. Execute commands using voice input. Example phrases:
+   - "sprawdź pogodę Kraków"
+   - "otwórz przeglądarkę"
+   - "wyszukaj Python"
 
-4. **Customize Commands**:
+6. Customize Commands:
    Add or modify commands in the `CommandHandler` class.
 
 ## License
