@@ -105,5 +105,4 @@ if __name__ == "__main__":
 ## Notes
 
 - The CommandHandler class is designed to handle various types of commands, from opening applications to performing searches.
-- The commands are mapped in the commands dictionary, with each command associated with a Command object that specifies the function and expected parameters.
 - Voice feedback is provided using the VoiceGenerator class.
