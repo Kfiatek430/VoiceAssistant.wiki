@@ -46,15 +46,6 @@ This method takes a number, converts it to a string, and replaces certain charac
 **Returns:**
 - `str`: The textual representation of the number.
 
-
-## Usage Example
-
-```python
-from VoiceGenerator import VoiceGenerator
-
-VoiceGenerator.speak_text("Witaj świecie!")
-```
-
 ## Implementation Details
 
 ### Text-to-Speech Conversion
@@ -68,6 +59,14 @@ The method `generate_and_play_audio`:
 
 The `convert_number_to_text` method:
 - Converts numbers to strings and processes them to provide readable text, replacing `"-"` with `"minus "` and `"."` with `" i "`.
+
+## Usage Example
+
+```python
+from VoiceGenerator import VoiceGenerator
+
+VoiceGenerator.speak_text("Witaj świecie!")
+```
 
 ## Notes
 
