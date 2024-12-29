@@ -30,8 +30,8 @@ Listens for a voice command and executes the corresponding action. This method u
 If the speech is unintelligible or there is an API error, the bot handles exceptions and provides feedback.
 
 **Raises:**
-- `sr.UnknownValueError`: If the speech is unintelligible.
-- `sr.RequestError`: If there is an unhandled error with the speech recognition API.
+- `speech_recognition.UnknownValueError`: If the speech is unintelligible.
+- `speech_recognition.RequestError`: If there is an unhandled error with the speech recognition API.
 
 ## Usage Example
 
