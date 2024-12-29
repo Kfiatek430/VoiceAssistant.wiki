@@ -31,7 +31,6 @@ The assistant is designed to:
   - Interacting with Windows applications (e.g., Clock, Media Player).
 - **Customizable Commands**: Easily extendable with new commands.
 - **Weather Data**: Retrieves live weather information via the IMGW API.
-- **Polish Language Support**: Fully supports Polish text and voice.
 
 ## Usage
 
