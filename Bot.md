@@ -21,7 +21,7 @@ Initializes the Bot instance with the provided command handler and voice recogni
 
 **Args:**
 - `command_handler (CommandHandler)`: The handler for executing commands.
-- `voice_recognizer (sr.Recognizer)`: The recognizer for interpreting voice commands.
+- `voice_recognizer (speech_recognition.Recognizer)`: The recognizer for interpreting voice commands.
 
 
 #### `listen_and_execute(self)`
