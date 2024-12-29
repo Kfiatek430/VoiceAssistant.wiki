@@ -12,7 +12,7 @@ A class that handles and executes commands.
 
 ### Attributes:
 - `isSilentMode (bool)`: Indicates whether silent mode is enabled or not.
-- `commands (dict)`: A dictionary mapping command strings to `Command` objects.
+- `commands (dict)`: A dictionary mapping commands names (strings) to `Command` objects.
 
 ### Methods:
 
