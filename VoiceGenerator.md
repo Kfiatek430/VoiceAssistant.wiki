@@ -1,74 +1,75 @@
-# VoiceGenerator module
+# VoiceGenerator Module
 
-VoiceGenerator module.
+This page documents the **VoiceGenerator** module, which provides functionality for generating and playing audio from text using the `edge_tts` library.
 
-This module provides the VoiceGenerator class for generating and playing audio from text using the edge_tts library.
+## Overview
 
-Classes:
-: VoiceGenerator: A class to generate and play audio from text.
+The **VoiceGenerator** class is designed to convert text to speech and play the resulting audio. It utilizes the `edge_tts` library for text-to-speech conversion and the `playsound3` library for playing the generated audio files.
 
-Usage example:
-: VoiceGenerator.speak_text(“Witaj świecie!”)
+## `VoiceGenerator` Class
 
-### *class* VoiceGenerator.VoiceGenerator
+A class to generate and play audio from text.
 
-Bases: `object`
+### Attributes:
+- `counter (int)`: A counter that increments with each speech file generation, ensuring unique file names to avoid conflicts during file removal.
 
-A class to generate and play audio from text using the edge_tts library.
+### Methods:
 
-#### counter
-
-A counter that increments with each speech file generation, ensuring unique file names for conflict-free deletion.
-
-* **Type:**
-  int
-
-#### generate_and_play_audio(text)
-
+#### `generate_and_play_audio(text)`
 Generates and plays audio for the given text.
 
-#### speak_text(text)
+This method creates an audio file from the provided text using the `edge_tts` library, plays the audio file, and then removes it.
 
+**Args:**
+- `text (str)`: The text to be converted to speech.
+
+**Raises:**
+- `Exception`: If there is an error during audio generation, playback, or file removal.
+
+#### `speak_text(text)`
 Converts the given text to speech and plays the audio.
 
-#### convert_number_to_text(number)
+This method prints the text to the console and then uses the `generate_and_play_audio` method to convert the text to speech and play the resulting audio file.
 
+**Args:**
+- `text (str)`: The text to be converted to speech.
+
+
+#### `convert_number_to_text(number)`
 Converts a number to its textual representation.
 
-#### *static* convert_number_to_text(number)
+This method takes a number, converts it to a string, and replaces certain characters to create a more readable textual representation.
 
-Converts a number to its textual representation.
+**Args:**
+- `number (int or float)`: The number to be converted.
 
-This method takes a number, converts it to a string, and replaces
-certain characters to create a more readable textual representation.
+**Returns:**
+- `str`: The textual representation of the number.
 
-* **Parameters:**
-  **number** (*int* *or* *float*) – The number to be converted.
-* **Returns:**
-  The textual representation of the number.
-* **Return type:**
-  str
 
-#### counter *= 0*
+## Usage Example
 
-#### *async static* generate_and_play_audio(text)
+```python
+from VoiceGenerator import VoiceGenerator
 
-Generates and plays audio for the given text.
+VoiceGenerator.speak_text("Witaj świecie!")
+```
 
-This method creates an audio file from the provided text using the edge_tts library,
-plays the audio file, and then removes it.
+## Implementation Details
 
-* **Parameters:**
-  **text** (*str*) – The text to be converted to speech.
-* **Raises:**
-  **Exception** – If there is an error during audio generation, playback, or file removal.
+### Text-to-Speech Conversion
 
-#### *static* speak_text(text)
+The method `generate_and_play_audio`:
+- Utilizes the `edge_tts.Communicate` class to generate audio files.
+- Plays the generated audio using `playsound3.playsound`.
+- Deletes the audio file after playback to avoid clutter.
 
-Converts the given text to speech and plays the audio.
+### Number Conversion
 
-This method prints the text to the console and then uses the generate_and_play_audio
-method to convert the text to speech and play the resulting audio file.
+The `convert_number_to_text` method:
+- Converts numbers to strings and processes them to provide readable text, replacing `"-"` with `"minus "` and `"."` with `" i "`.
 
-* **Parameters:**
-  **text** (*str*) – The text to be converted to speech.
+## Notes
+
+- The counter attribute ensures unique file names for generated audio, preventing naming conflicts.
+- The audio files are temporary and are deleted immediately after playback.
