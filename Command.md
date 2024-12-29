@@ -11,7 +11,7 @@ The **Command** class is used to define a command with a function and the expect
 A class representing a command with a specific function and a parameter count.
 
 ### Attributes:
-- `command`: A callable function that will be executed by the command.
+- `command`: A callable function that can be executed when required.
 - `param_count`: An integer representing the number of parameters the command expects.
 
 ### Methods:
