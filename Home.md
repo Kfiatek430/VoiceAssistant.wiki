@@ -6,7 +6,7 @@ Welcome to the **VoiceAssistant** project! This documentation provides an overvi
 1. [Introduction](#introduction)
 2. [Features](#features)
 3. [Usage](#usage)
-4. [Licence](#licence)
+4. [License](#license)
 
 ## Introduction
 
