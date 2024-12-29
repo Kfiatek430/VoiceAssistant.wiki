@@ -44,7 +44,7 @@ else:
 
 The `get_weather` method:
 - Retrieves data from the IMGW public API (`https://danepubliczne.imgw.pl/api/data/meteo/`).
-- Matches the city name against the `nazwa_stacji` field in the API response.
+- Matches the city name to the `nazwa_stacji` field in the API response.
 - Extracts available data fields such as:
   - `temperatura_gruntu` (temperature)
   - `wiatr_srednia_predkosc` (average wind speed)
