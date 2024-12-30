@@ -1,4 +1,4 @@
-# command Module
+# `command` Module
 
 This page documents the **command** module, which defines a class representing a command with a specific function and a parameter count.
 
