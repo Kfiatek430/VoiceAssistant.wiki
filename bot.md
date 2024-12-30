@@ -1,20 +1,20 @@
-# bot module
+# bot Module
 
 This page documents the **bot** module, which implements a voice-controlled assistant that listens for voice commands, interprets them, and executes the corresponding actions.
 
-## overview
+## Overview
 
 The **Bot** class is the core of the voice assistant. It continuously listens for voice commands via the microphone, processes the input, and invokes actions using a command handler. The bot leverages the `speech_recognition` library for voice processing.
 
-## `Bot` class
+## `Bot` Class
 
 A class that represents the voice-controlled bot.
 
-### attributes:
+### Attributes:
 - `command_handler`: The instance of the `CommandHandler` class that processes and executes commands.
 - `voice_recognizer`: The `speech_recognition.Recognizer` instance used for interpreting voice commands.
 
-### methods:
+### Methods:
 
 #### `__init__(self, command_handler, voice_recognizer)`
 Initializes the Bot instance with the provided command handler and voice recognizer.
@@ -33,7 +33,7 @@ If the speech is unintelligible or there is an API error, the bot handles except
 - `speech_recognition.UnknownValueError`: If the speech is unintelligible.
 - `speech_recognition.RequestError`: If there is an unhandled error with the speech recognition API.
 
-## usage example
+## Usage Example
 
 ```python
 from CommandHandler import CommandHandler
