@@ -1,4 +1,4 @@
-# command_handler Module
+# `command_handler` Module
 
 This page documents the **command_handler** module, which is responsible for handling commands and executing the corresponding actions. The module defines the `CommandHandler` class that processes commands and runs related functions.
 
