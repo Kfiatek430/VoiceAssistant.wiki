@@ -1,6 +1,6 @@
 # Bot Module
 
-This page documents the **Bot** module, which implements a voice-controlled assistant that listens for voice commands, interprets them, and executes the corresponding actions.
+This page documents the **bot** module, which implements a voice-controlled assistant that listens for voice commands, interprets them, and executes the corresponding actions.
 
 ## Overview
 
