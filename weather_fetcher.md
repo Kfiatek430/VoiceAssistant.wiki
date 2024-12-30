@@ -1,6 +1,6 @@
-# WeatherFetcher Module
+# weather_fetcher Module
 
-This page documents the **WeatherFetcher** module, which provides functionality for fetching weather data from the IMGW public API.
+This page documents the **weather_fetcher** module, which provides functionality for fetching weather data from the IMGW public API.
 
 ## Overview
 
