@@ -1,6 +1,6 @@
-# VoiceGenerator Module
+# voice_generator Module
 
-This page documents the **VoiceGenerator** module, which provides functionality for generating and playing audio from text using the `edge_tts` library.
+This page documents the **voice_generator** module, which provides functionality for generating and playing audio from text using the `edge_tts` library.
 
 ## Overview
 
