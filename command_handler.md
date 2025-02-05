@@ -81,7 +81,7 @@ Enables silent mode by muting the system volume.
 Disables silent mode by unmuting the system volume.
 
 #### `set_silent_mode(self, state)`
-Sets the silent mode state (mute or unmute) using the `pycaw` library to control the system volume.
+Sets the silent mode state (mute or unmute) to control the system volume.
 
 **Args:**
 - `state (int)`: The state to set the silent mode to. `1` to enable silent mode (mute), `0` to disable silent mode (unmute).
